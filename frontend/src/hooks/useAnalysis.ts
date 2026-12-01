@@ -25,7 +25,7 @@ export function useAnalyzeUrl() {
     onError: (error: any) => {
       store.setIsAnalyzing(false);
       store.setCurrentStep("input");
-      console.error("Analysis failed:", error);
+      console.error("Analysis failed:", error); // hook:useAnalysis
       window.alert("Analysis failed: " + (error.message || error.detail || "Unknown error"));
     },
   });
