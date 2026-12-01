@@ -22,9 +22,11 @@ export function useAnalyzeUrl() {
       store.setIsAnalyzing(false);
       store.setCurrentStep("review");
     },
-    onError: () => {
+    onError: (error: any) => {
       store.setIsAnalyzing(false);
       store.setCurrentStep("input");
+      console.error("Analysis failed:", error);
+      window.alert("Analysis failed: " + (error.message || error.detail || "Unknown error"));
     },
   });
 }
@@ -43,8 +45,10 @@ export function useGenerateFromUrl() {
       store.setIsGenerating(false);
       store.setCurrentStep("editor");
     },
-    onError: () => {
+    onError: (error: any) => {
       store.setIsGenerating(false);
+      console.error("Generation from URL failed:", error);
+      window.alert("Generation from URL failed: " + (error.message || error.detail || "Unknown error"));
     },
   });
 }
@@ -68,8 +72,12 @@ export function useGenerateFromAnalysis() {
       store.setIsGenerating(false);
       store.setCurrentStep("editor");
     },
-    onError: () => {
+    onError: (error: any) => {
       store.setIsGenerating(false);
+      console.error("Generation failed:", error);
+      // Show error to user - we'll use a simple approach
+      // Store the error in state or show alert
+      window.alert("Generation failed: " + (error.message || error.detail || "Unknown error"));
     },
   });
 }
