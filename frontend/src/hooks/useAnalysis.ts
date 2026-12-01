@@ -49,6 +49,7 @@ export function useGenerateFromUrl() {
       store.setIsGenerating(false);
       console.error("Generation from URL failed:", error);
       window.alert("Generation from URL failed: " + (error.message || error.detail || "Unknown error"));
+      store.setCurrentStep("editor");
     },
   });
 }
@@ -78,6 +79,9 @@ export function useGenerateFromAnalysis() {
       // Show error to user - we'll use a simple approach
       // Store the error in state or show alert
       window.alert("Generation failed: " + (error.message || error.detail || "Unknown error"));
+      // Transition to editor step so Save button appears
+      // User can save the phishlet even with warnings
+      store.setCurrentStep("editor");
     },
   });
 }
